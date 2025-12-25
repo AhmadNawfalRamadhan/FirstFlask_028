@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask POST Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Flask POST Demo</h1>
+        
+        <form method="POST">
+            <input type="text" name="input_nama" placeholder="Masukkan namamu..." required>
+            <button type="submit">Kirim Sekarang</button>
+        </form>
+
+        <hr>
+
+        {% if nama %}
+            <div class="result-box">
+                <h3>Halo, <span class="highlight">{{ nama }}</span>!</h3>
+                <p>Data berhasil diparsing menggunakan method <strong>POST</strong>.</p>
+            </div>
+        {% else %}
+            <p class="muted">Belum ada data yang dikirim.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
